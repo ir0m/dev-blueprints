@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Distribute the shared UI and review contract to existing registered apps."""
+import argparse
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from studio.catalog import ROOT, STYLES, dev_root, digest, dump, require, save
+from studio.projects import META, directories, metadata, safe_file
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--apply", action="store_true")
+args = parser.parse_args()
+dev = dev_root(ROOT)
+pending = []
+for folder in directories(dev):
+    meta = metadata(folder)
+    if meta.get("template") or meta.get("adapter") not in STYLES:
+        continue
+    paths = [Path(STYLES[meta["adapter"]]).with_name("irom-ui.css"), Path("docs/IROM.md")]
+    for rel in paths:
+        target = safe_file(folder, rel)
+        text = (ROOT / "design" / rel.name).read_text()
+        existing = digest(target.read_text()) if target.exists() else None
+        hashes = meta.setdefault("shared", {})
+        if existing == digest(text) and existing == hashes.get(str(rel)):
+            continue
+        require(existing in (hashes.get(str(rel)), digest(text)), f"独自の変更があります: {target}")
+        hashes[str(rel)] = digest(text)
+        pending.append((target, text))
+    if meta != metadata(folder):
+        pending.append((folder / META, dump(meta)))
+for path, text in pending:
+    print(path.relative_to(dev))
+    if args.apply:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        save(path, text)
+if pending and not args.apply:
+    sys.exit("未反映のファイルがあります。確認後に --apply を指定してください")

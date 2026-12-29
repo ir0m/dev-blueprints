@@ -1,0 +1,12 @@
+import argparse
+
+
+def main():
+    parser = argparse.ArgumentParser(description="作業ツール")
+    parser.add_argument("name", help="作業名")
+    args = parser.parse_args()
+    print(args.name)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,41 @@
+import { useEffect, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+
+type Note = { id: number; title: string }
+
+function App() {
+  const [notes, setNotes] = useState<Note[]>([])
+  const [title, setTitle] = useState('')
+  const [busy, setBusy] = useState(true)
+  const [error, setError] = useState('')
+  async function request(save: boolean) {
+    setBusy(true)
+    setError('')
+    try {
+      const res = await fetch('/api/notes', {
+        signal: AbortSignal.timeout(10000),
+        ...(save ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title }) } : {}),
+      })
+      if (!res.ok) throw Error()
+      const data = await res.json()
+      if (save) { setNotes(prev => [data, ...prev].slice(0, 100)); setTitle('') }
+      else setNotes(data)
+    } catch { setError('通信できません。再読込して保存状態をご確認ください。') }
+    finally { setBusy(false) }
+  }
+  useEffect(() => { void request(false) }, [])
+  return <main className="mx-auto max-w-2xl px-5 py-12">
+    <h1 className="text-2xl font-semibold">メモ</h1>
+    <form className="my-6 flex gap-2" onSubmit={e => { e.preventDefault(); if (!busy && title.trim()) void request(true) }}>
+      <input aria-label="メモ" value={title} disabled={busy} onChange={e => setTitle(e.target.value)} maxLength={200}
+        placeholder="ひとこと書く" className="ir-field min-w-0 flex-1 rounded-lg border border-border bg-surface px-3" />
+      <button disabled={busy || !title.trim()} className="ir-action rounded-lg bg-accent px-5 py-3 text-accent-fg disabled:opacity-60">追加</button>
+    </form>
+    {error ? <p role="alert">{error} <button onClick={() => request(false)}>再読込</button></p>
+      : <p className="text-sm text-secondary" role="status">{busy ? '通信中…' : notes.length ? '最新のメモ' : 'まだメモはありません。'}</p>}
+    <ul>{notes.map(note => <li className="border-b border-border py-4 break-all" key={note.id}>{note.title}</li>)}</ul>
+  </main>
+}
+
+createRoot(document.getElementById('root')!).render(<App />)

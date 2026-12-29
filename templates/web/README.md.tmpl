@@ -1,0 +1,5 @@
+# Web アプリ
+
+Python 3.12 と uv、Node.js 22.12 以降を使用します。初回は `./scripts/check` で API テストと画面のビルドを実行し、`uv run uvicorn main:app --port 8330` で起動します。http://127.0.0.1:8330 を開いてください。記録は data/app.db に保存します。
+
+開発時は別の端末で `cd web && npm run dev` を実行します。テーマは irom Studio から変更します。認証を追加するまではローカル限定で使ってください。

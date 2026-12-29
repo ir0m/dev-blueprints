@@ -1,0 +1,38 @@
+from contextlib import closing
+from pathlib import Path
+import sqlite3
+
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+app = FastAPI()
+db = Path("data/app.db")
+
+
+class Note(BaseModel):
+    title: str = Field(min_length=1, max_length=200, pattern=r"\S")
+
+
+def connect():
+    db.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(db)
+    conn.execute("CREATE TABLE IF NOT EXISTS notes(id INTEGER PRIMARY KEY, title TEXT NOT NULL)")
+    return conn
+
+
+@app.get("/api/notes")
+def notes():
+    with closing(connect()) as conn:
+        return [{"id": i, "title": t} for i, t in conn.execute("SELECT id, title FROM notes ORDER BY id DESC LIMIT 100")]
+
+
+@app.post("/api/notes", status_code=201)
+def create(note: Note):
+    with closing(connect()) as conn, conn:
+        row = conn.execute("INSERT INTO notes(title) VALUES (?)", (note.title.strip(),))
+        return {"id": row.lastrowid, "title": note.title.strip()}
+
+
+if Path("web/dist").is_dir():
+    app.mount("/", StaticFiles(directory="web/dist", html=True))

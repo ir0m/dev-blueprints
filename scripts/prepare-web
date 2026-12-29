@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Build a release outside the live working tree. Never touch the served dist.
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+if [[ $(basename "$(dirname "$root")") == core ]]; then
+  dev=$(cd "$root/../.." && pwd)
+else
+  dev=$(cd "$root/.." && pwd)
+fi
+case "${1:-}" in
+  omni-llm-workspace|self-management|YourFeed) app=$1 ;;
+  *) echo '使い方: scripts/prepare-web omni-llm-workspace|self-management|YourFeed' >&2; exit 2 ;;
+esac
+if [[ -d "$dev/core/$app/web" ]]; then
+  src="$dev/core/$app/web"
+else
+  src="$dev/$app/web"
+fi
+if ! command -v node >/dev/null; then
+  bin=$(ls -d "$HOME"/.local/opt/node-*/bin "$HOME"/.nvm/versions/node/*/bin 2>/dev/null | sort -V | tail -1 || true)
+  export PATH="$bin:$PATH"
+fi
+node -e 'if(+process.versions.node.split(".")[0]<22) process.exit(1)'
+umask 077
+work=$(mktemp -d "${TMPDIR:-/tmp}/irom-$app.XXXXXXXX")
+cd "$work"
+cp -a "$src"/{src,public,index.html,package.json,package-lock.json,vite.config.ts,tsconfig.json} .
+ln -s "$src/node_modules" node_modules
+node_modules/.bin/tsc -b >&2
+node_modules/.bin/vite build --logLevel error >&2
+test -s dist/index.html
+printf '%s\n' "$work/dist"

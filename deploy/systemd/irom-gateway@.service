@@ -1,0 +1,20 @@
+[Unit]
+Description=irom Passkey Gateway (%i)
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=%h/dev/core/dev-blueprints
+EnvironmentFile=%h/.config/irom/%i.env
+ExecStart=%h/dev/core/dev-blueprints/.venv-gateway/bin/python -B gateway.py serve %i
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=%h/data/passkeys
+ReadOnlyPaths=%h/data
+UMask=0077
+
+[Install]
+WantedBy=default.target

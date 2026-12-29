@@ -1,0 +1,11 @@
+from fastapi.testclient import TestClient
+import main
+
+
+def test_notes(tmp_path, monkeypatch):
+    monkeypatch.setattr(main, "db", tmp_path / "test.db")
+    with TestClient(main.app) as client:
+        assert client.get("/api/notes").json() == []
+        assert client.post("/api/notes", json={"title": " "}).status_code == 422
+        assert client.post("/api/notes", json={"title": "試す"}).status_code == 201
+        assert client.get("/api/notes").json() == [{"id": 1, "title": "試す"}]

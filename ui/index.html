@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>irom Studio</title>
+  <link href="/style.css" rel="stylesheet" />
+  <body>
+    <aside class="ir-rail">
+      <header class="ir-brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#1D3F72" />
+          <path d="M9 23V14M16 23V9M23 23V17" stroke="white" stroke-width="4" />
+          <circle cx="9" cy="9" r="2.1" fill="#A2D4FF" /></svg
+        >irom <span>Studio</span>
+      </header>
+      <label for="org">組織</label
+      ><select class="ir-field" id="org"></select>
+      <nav class="ir-menu" aria-label="ナビゲーション"></nav>
+      <div id="project-list"></div>
+      <div class="bottom ir-footer">
+        <button id="refresh">↻　カタログを再読込</button><small>LOCAL　/　dev</small>
+      </div>
+    </aside>
+    <main>
+      <button id="toggle-list" aria-controls="project-list">プロジェクト一覧</button>
+      <div id="crumb"></div>
+      <div class="title">
+        <h1></h1>
+        <button class="primary ir-action" id="add"></button>
+      </div>
+      <div id="content"></div>
+    </main>
+    <dialog><div id="modal"></div></dialog>
+    <div role="status" id="notice" hidden></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

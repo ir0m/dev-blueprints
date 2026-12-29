@@ -1,0 +1,590 @@
+@import './irom-theme.css';
+@import './irom-ui.css';
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    14px/1.6 Inter,
+    'Hiragino Sans',
+    'Noto Sans JP',
+    system-ui,
+    sans-serif;
+  color: var(--irom-fg);
+  --navy: var(--irom-accent);
+  --line: var(--irom-border);
+  --muted: var(--irom-muted);
+  --soft: var(--irom-surface);
+}
+body {
+  margin: 0;
+  display: grid;
+  grid-template-columns: var(--ir-rail) minmax(0, 1fr);
+  min-height: 100dvh;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 9px 12px;
+  max-width: 100%;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  font-weight: 550;
+  transition: background 0.14s;
+}
+button:hover {
+  background: var(--soft);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button.primary {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: white;
+}
+button.primary:hover {
+  background: var(--irom-secondary);
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #5a91d9;
+  outline-offset: 2px;
+}
+aside {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  min-height: 0;
+  background: #f5f7fb;
+  border-right: 1px solid var(--line);
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 20px;
+  font-weight: 760;
+  letter-spacing: -0.6px;
+  padding-left: 6px;
+  margin-bottom: 0;
+}
+header span {
+  font-weight: 400;
+  color: var(--muted);
+}
+header svg {
+  margin-right: 6px;
+}
+label,
+small,
+#crumb {
+  font-size: 12px;
+  color: var(--muted);
+  display: block;
+}
+label {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+aside label {
+  padding-left: 6px;
+}
+nav {
+  display: grid;
+  gap: 5px;
+  margin-top: 0;
+}
+nav button,
+.bottom button,
+.plain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--ir-control);
+}
+nav button[aria-current='true'] {
+  background: var(--irom-raised);
+  color: var(--navy);
+  font-weight: 700;
+}
+nav button:hover,
+.bottom button:hover,
+.plain:hover {
+  background: #eaf0f8;
+}
+.bottom {
+  margin-top: auto;
+  padding-top: 12px;
+}
+.bottom small {
+  margin: 16px 10px 0;
+  font: 11px monospace;
+  letter-spacing: 0.1em;
+}
+main {
+  min-width: 0;
+  width: 100%;
+  max-width: 1320px;
+  padding: 36px clamp(20px, 4vw, 68px) 60px;
+  margin: auto;
+  margin-top: 0;
+}
+#crumb {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.title,
+.row,
+.bar,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.title {
+  margin: 16px 0 30px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: var(--ir-heading);
+  letter-spacing: -0.03em;
+}
+h2 {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+h3 {
+  font-size: 14px;
+}
+p {
+  color: var(--muted);
+  font-size: var(--ir-control);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+aside label {
+  padding: 0 16px;
+}
+aside > select {
+  margin: 0 12px;
+}
+.ir-brand svg {
+  padding: 0;
+}
+.ir-brand svg rect {
+  fill: var(--irom-accent);
+}
+#project-list {
+  min-height: 0;
+  overflow-y: auto;
+}
+.list {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-top: 1px solid var(--irom-border);
+}
+.list input {
+  width: 100%;
+  margin-bottom: 4px;
+}
+.list button {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.list button > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+.list small {
+  flex-shrink: 0;
+}
+#toggle-list {
+  display: none;
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  background: var(--swatch);
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid #0001;
+}
+.list small {
+  font-weight: 400;
+  margin-top: 2px;
+}
+.detail {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.pad {
+  padding: 24px;
+}
+.bar {
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.bar p {
+  margin-top: 4px;
+}
+.preview {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: var(--ir-control);
+}
+.sample {
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  min-height: 218px;
+}
+.sample > div {
+  padding: 22px 18px;
+  min-width: 0;
+}
+.sample > div:first-child {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  padding: 16px 10px;
+}
+.sample b {
+  font-size: 17px;
+}
+.sample em {
+  display: block;
+  font-style: normal;
+  padding: 7px 9px;
+  margin: 3px 0;
+}
+.sample em:first-child {
+  background: var(--raised);
+  color: var(--secondary);
+  border-radius: var(--radius);
+  font-weight: bold;
+}
+.sample .row {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+.sample .row:last-child {
+  border: 0;
+}
+.sample .row span:last-child {
+  font-size: 12px;
+  color: var(--secondary);
+}
+.sample .row strong {
+  color: var(--accent-fg);
+  background: var(--accent);
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+.sample .line {
+  height: 5px;
+  margin: 16px 0 5px;
+  background: linear-gradient(90deg, var(--accent) 50%, var(--raised) 50%);
+  border-radius: var(--radius);
+}
+.mode {
+  background: var(--soft);
+  padding: 3px;
+  border-radius: 8px;
+  display: flex;
+}
+.mode button {
+  padding: 5px 10px;
+  border: none;
+  background: none;
+  font-size: 12px;
+}
+.mode button.active {
+  background: white;
+  box-shadow: 0 1px 3px #11284925;
+}
+.options,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+  gap: 12px;
+}
+.options {
+  margin: 12px 0 20px;
+}
+.options button {
+  text-align: left;
+  padding: 12px;
+  font-size: var(--ir-control);
+}
+.options button.active {
+  border-color: var(--navy);
+  box-shadow: inset 0 0 0 1px var(--navy);
+}
+.swatches {
+  display: flex;
+  overflow: hidden;
+  border-radius: 5px;
+  height: 22px;
+  margin-bottom: 10px;
+  border: 1px solid #0001;
+}
+.swatches i {
+  flex: 1;
+  background: var(--swatch);
+}
+.actions {
+  border-top: 1px solid var(--line);
+  padding: 16px 22px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.grid {
+  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+  gap: 18px;
+}
+.item {
+  padding: 19px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.item .row {
+  margin-top: auto;
+}
+.item h2 {
+  font-size: 16px;
+}
+.item small {
+  font-family: monospace;
+}
+.item .swatches {
+  height: 62px;
+  margin: 0;
+}
+.item button {
+  padding: 6px 12px;
+  font-size: var(--ir-control);
+}
+.empty {
+  border: 1px dashed var(--line);
+  padding: 40px 20px;
+  text-align: center;
+  border-radius: 12px;
+}
+.empty p {
+  margin: 10px 0 16px;
+}
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  width: 580px;
+  max-width: 95vw;
+  color: inherit;
+  max-height: 90dvh;
+}
+dialog::backdrop {
+  background: #10244166;
+}
+dialog input,
+dialog select,
+dialog textarea {
+  display: block;
+  width: 100%;
+  margin: 4px 0 14px;
+  font-weight: 400;
+  color: var(--irom-fg);
+}
+dialog .actions {
+  padding: 18px 0 0;
+  margin-top: 18px;
+}
+dialog h2 {
+  margin-bottom: 16px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.colors {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px 12px;
+}
+.colors input {
+  height: 36px;
+  padding: 3px;
+  margin: 3px 0;
+}
+pre {
+  overflow: auto;
+  background: var(--soft);
+  font-size: 12px;
+  padding: 14px;
+  border-radius: 8px;
+  max-height: 45vh;
+}
+#notice {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: #152c4b;
+  color: white;
+  max-width: 90vw;
+  z-index: 3;
+}
+.error {
+  color: #ae2349;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 767px) {
+  body {
+    display: block;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+  aside.ir-rail {
+    position: static;
+    width: 100%;
+    height: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 132px;
+    align-items: center;
+    border: 0;
+  }
+  .ir-brand {
+    font-size: 16px;
+    gap: 4px;
+  }
+  aside label,
+  .bottom,
+  #crumb,
+  #project-list {
+    display: none;
+  }
+  .show-list #project-list {
+    display: block;
+    grid-column: 1/-1;
+  }
+  .show-list main > :not(#toggle-list) {
+    display: none;
+  }
+  .ir-rail nav.ir-menu {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 2;
+    border-top: 1px solid var(--irom-border);
+    background: var(--irom-surface);
+    padding: 4px 4px max(4px, env(safe-area-inset-bottom));
+  }
+  .ir-rail nav .ir-item {
+    flex: 1;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    padding: 4px 0;
+    min-height: 48px;
+    white-space: nowrap;
+  }
+  #toggle-list:not([hidden]) {
+    display: block;
+    color: var(--irom-accent);
+    padding: 8px 0;
+    border: 0;
+  }
+  main {
+    padding: 12px 16px;
+  }
+  .title {
+    margin: 8px 0 18px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  .pad {
+    padding: 15px;
+  }
+  .sample {
+    display: block;
+    min-height: 0;
+  }
+  .sample > div:first-child {
+    display: none;
+  }
+  .list {
+    gap: 4px;
+  }
+  .list button {
+    padding: 8px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .options {
+    grid-template-columns: 1fr 1fr;
+  }
+  .actions {
+    padding: 14px;
+    gap: 8px;
+  }
+  .actions button {
+    font-size: 12px;
+  }
+  .columns {
+    gap: 10px;
+  }
+  dialog {
+    padding: 16px;
+  }
+}
+@media (min-width: 1110px) {
+  .options {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

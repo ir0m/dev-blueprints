@@ -1,0 +1,287 @@
+[
+  {
+    "id": "personal",
+    "name": "個人",
+    "themes": [
+      {
+        "id": "navy",
+        "name": "紺",
+        "radius": 8,
+        "light": {
+          "bg": "#ffffff",
+          "surface": "#f6f8fb",
+          "raised": "#e8eef7",
+          "border": "#dbe2ed",
+          "fg": "#14243c",
+          "muted": "#58677c",
+          "accent": "#1d3f72",
+          "accent-fg": "#ffffff",
+          "secondary": "#345986"
+        },
+        "dark": {
+          "bg": "#0d1421",
+          "surface": "#131f33",
+          "raised": "#1e304a",
+          "border": "#32435e",
+          "fg": "#ebf1fa",
+          "muted": "#a9b7cc",
+          "accent": "#99bff5",
+          "accent-fg": "#081729",
+          "secondary": "#a7c7ef"
+        }
+      },
+      {
+        "id": "ink",
+        "name": "墨",
+        "radius": 4,
+        "light": {
+          "bg": "#ffffff",
+          "surface": "#f6f8fb",
+          "raised": "#e8eef7",
+          "border": "#dbe2ed",
+          "fg": "#161b22",
+          "muted": "#58677c",
+          "accent": "#24282f",
+          "accent-fg": "#ffffff",
+          "secondary": "#434d5b"
+        },
+        "dark": {
+          "bg": "#0d1421",
+          "surface": "#131f33",
+          "raised": "#1e304a",
+          "border": "#32435e",
+          "fg": "#ebf1fa",
+          "muted": "#a9b7cc",
+          "accent": "#dfe4ec",
+          "accent-fg": "#081729",
+          "secondary": "#a7c7ef"
+        }
+      },
+      {
+        "id": "forest",
+        "name": "深緑",
+        "radius": 12,
+        "light": {
+          "bg": "#ffffff",
+          "surface": "#f6f8fb",
+          "raised": "#e8eef7",
+          "border": "#dbe2ed",
+          "fg": "#162d27",
+          "muted": "#58677c",
+          "accent": "#2f5d50",
+          "accent-fg": "#ffffff",
+          "secondary": "#33685b"
+        },
+        "dark": {
+          "bg": "#0d1421",
+          "surface": "#131f33",
+          "raised": "#1e304a",
+          "border": "#32435e",
+          "fg": "#ebf1fa",
+          "muted": "#a9b7cc",
+          "accent": "#8bd6bd",
+          "accent-fg": "#081729",
+          "secondary": "#a7c7ef"
+        }
+      },
+      {
+        "id": "indigo",
+        "name": "藍",
+        "radius": 8,
+        "light": {
+          "bg": "#ffffff",
+          "surface": "#f6f8fb",
+          "raised": "#e8eef7",
+          "border": "#dbe2ed",
+          "fg": "#171834",
+          "muted": "#58677c",
+          "accent": "#4f46e5",
+          "accent-fg": "#ffffff",
+          "secondary": "#4e44b6"
+        },
+        "dark": {
+          "bg": "#0d1421",
+          "surface": "#131f33",
+          "raised": "#1e304a",
+          "border": "#32435e",
+          "fg": "#ebf1fa",
+          "muted": "#a9b7cc",
+          "accent": "#b1b1ff",
+          "accent-fg": "#081729",
+          "secondary": "#a7c7ef"
+        }
+      }
+    ],
+    "templates": [
+      {
+        "id": "web",
+        "base": "web",
+        "name": "個人用 Web アプリ",
+        "theme": "navy",
+        "description": "React・TypeScript・Vite・Tailwind と FastAPI・SQLite。メモの保存と API テスト付き。",
+        "rules": "Mac とスマホで使えること。紺を主色にする。手帳で計画し、Omni で実装と承認を行う。日記を開発の指示に含めない。"
+      },
+      {
+        "id": "cli",
+        "base": "cli",
+        "name": "個人用 Python CLI",
+        "theme": "navy",
+        "description": "Python 3.12 のコマンドと検証スクリプト。",
+        "rules": "Mac とスマホで使えること。紺を主色にする。手帳で計画し、Omni で実装と承認を行う。日記を開発の指示に含めない。"
+      },
+      {
+        "id": "minimal",
+        "base": "minimal",
+        "name": "個人用 ドキュメント",
+        "theme": "navy",
+        "description": "設計・作業依頼・意思決定・レビューの雛形。",
+        "rules": "Mac とスマホで使えること。紺を主色にする。手帳で計画し、Omni で実装と承認を行う。日記を開発の指示に含めない。"
+      }
+    ]
+  },
+  {
+    "id": "kmc",
+    "name": "KMC",
+    "themes": [
+      {
+        "id": "kmc",
+        "name": "KMC 公式サイト配色",
+        "radius": 8,
+        "light": {
+          "bg": "#ffffff",
+          "surface": "#f6f8fb",
+          "raised": "#e8eef7",
+          "border": "#dbe2ed",
+          "fg": "#2d3d61",
+          "muted": "#58677c",
+          "accent": "#b82e6a",
+          "accent-fg": "#ffffff",
+          "secondary": "#4072b3"
+        },
+        "dark": {
+          "bg": "#0d1421",
+          "surface": "#131f33",
+          "raised": "#1e304a",
+          "border": "#32435e",
+          "fg": "#ebf1fa",
+          "muted": "#a9b7cc",
+          "accent": "#ff91c1",
+          "accent-fg": "#081729",
+          "secondary": "#a7c7ef"
+        }
+      },
+      {
+        "id": "kmc-blue",
+        "name": "KMC 青主体",
+        "radius": 8,
+        "light": {
+          "bg": "#ffffff",
+          "surface": "#f6f8fb",
+          "raised": "#e8eef7",
+          "border": "#dbe2ed",
+          "fg": "#2d3d61",
+          "muted": "#58677c",
+          "accent": "#4072b3",
+          "accent-fg": "#ffffff",
+          "secondary": "#b82e6a"
+        },
+        "dark": {
+          "bg": "#0d1421",
+          "surface": "#131f33",
+          "raised": "#1e304a",
+          "border": "#32435e",
+          "fg": "#ebf1fa",
+          "muted": "#a9b7cc",
+          "accent": "#9cc8ff",
+          "accent-fg": "#081729",
+          "secondary": "#a7c7ef"
+        }
+      }
+    ],
+    "templates": [
+      {
+        "id": "web",
+        "base": "web",
+        "name": "KMC Web アプリ",
+        "theme": "kmc",
+        "description": "React・TypeScript・Vite・Tailwind と FastAPI・SQLite。メモの保存と API テスト付き。",
+        "rules": "公式サイトの主色・副色・本文色を使う。共有範囲を明示し、検証には架空の資料を使う。部内資料と認証情報を外部に送信しない。"
+      },
+      {
+        "id": "cli",
+        "base": "cli",
+        "name": "KMC Python CLI",
+        "theme": "kmc",
+        "description": "Python 3.12 のコマンドと検証スクリプト。",
+        "rules": "公式サイトの主色・副色・本文色を使う。共有範囲を明示し、検証には架空の資料を使う。部内資料と認証情報を外部に送信しない。"
+      },
+      {
+        "id": "minimal",
+        "base": "minimal",
+        "name": "KMC ドキュメント",
+        "theme": "kmc",
+        "description": "設計・作業依頼・意思決定・レビューの雛形。",
+        "rules": "公式サイトの主色・副色・本文色を使う。共有範囲を明示し、検証には架空の資料を使う。部内資料と認証情報を外部に送信しない。"
+      }
+    ]
+  },
+  {
+    "id": "prizm",
+    "name": "Prizm",
+    "themes": [
+      {
+        "id": "neutral",
+        "name": "仮配色・中立",
+        "radius": 4,
+        "light": {
+          "bg": "#ffffff",
+          "surface": "#f6f8fb",
+          "raised": "#e8eef7",
+          "border": "#dbe2ed",
+          "fg": "#111827",
+          "muted": "#58677c",
+          "accent": "#374151",
+          "accent-fg": "#ffffff",
+          "secondary": "#4b5563"
+        },
+        "dark": {
+          "bg": "#0d1421",
+          "surface": "#131f33",
+          "raised": "#1e304a",
+          "border": "#32435e",
+          "fg": "#ebf1fa",
+          "muted": "#a9b7cc",
+          "accent": "#d1d5db",
+          "accent-fg": "#081729",
+          "secondary": "#a7c7ef"
+        }
+      }
+    ],
+    "templates": [
+      {
+        "id": "web",
+        "base": "web",
+        "name": "Prizm Web アプリ",
+        "theme": "neutral",
+        "description": "React・TypeScript・Vite・Tailwind と FastAPI・SQLite。メモの保存と API テスト付き。",
+        "rules": "業務用の独立した雛形。実際の規約・指定色を確認し、案件固有の資料を他の組織に共有しない。"
+      },
+      {
+        "id": "cli",
+        "base": "cli",
+        "name": "Prizm Python CLI",
+        "theme": "neutral",
+        "description": "Python 3.12 のコマンドと検証スクリプト。",
+        "rules": "業務用の独立した雛形。実際の規約・指定色を確認し、案件固有の資料を他の組織に共有しない。"
+      },
+      {
+        "id": "minimal",
+        "base": "minimal",
+        "name": "Prizm ドキュメント",
+        "theme": "neutral",
+        "description": "設計・作業依頼・意思決定・レビューの雛形。",
+        "rules": "業務用の独立した雛形。実際の規約・指定色を確認し、案件固有の資料を他の組織に共有しない。"
+      }
+    ]
+  }
+]

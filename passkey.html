@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APP_NAME を開く</title>
+<style>
+body{margin:0;background:#f6f8fb;color:#162d50;font:16px/1.7 system-ui,sans-serif}
+main{max-width:24rem;margin:16vh auto;padding:32px}
+svg{display:block;width:40px;height:40px;color:#1d3f72}
+h1{font-size:24px;margin:24px 0 8px}
+p{color:#536581;margin:8px 0 24px;font-size:14px}
+button{background:#1d3f72;color:white;min-height:48px;font:600 16px system-ui;border:none;border-radius:8px;width:100%;cursor:pointer}
+button:disabled{opacity:.65}button:focus-visible{outline:3px solid #4072b3;outline-offset:4px}
+</style>
+<main>
+<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+<circle cx="11" cy="11" r="8"/><path d="M17 17l12 12m-6-6 4-4m-8 0 3-3"/><circle cx="9" cy="9" r="1"/></svg>
+<h1>APP_NAME</h1>
+<p id="help">この端末の指紋認証や画面ロックを使って開きます。</p>
+<button type="button">パスキーで開く</button>
+<p role="status"></p>
+</main>
+<script>
+const entry = location.pathname === '/_passkey/login'
+const invite = entry ? location.hash.slice(1) : ''
+if (entry) history.replaceState(null,'',location.pathname)
+const button = document.querySelector('button')
+const statusText = document.querySelector('[role=status]')
+if (invite) {
+  document.querySelector('#help').textContent = '自分で発行したリンクから開いた場合に登録してください。'
+  button.textContent = 'パスキーを登録'
+}
+async function post(stage,body){
+  const response = await fetch('/_passkey/'+stage,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  if (!response.ok) throw Error(response.status === 409 || invite ? '登録リンクをサーバーで再発行してください。' : '認証を確認できませんでした。')
+  return response.json()
+}
+button.onclick = async () => {
+  button.disabled = true
+  statusText.textContent = ''
+  try {
+    if (!window.PublicKeyCredential?.parseRequestOptionsFromJSON) throw Error('パスキーに対応した最新のブラウザで開いてください。')
+    const {id,publicKey} = await post('begin',{invite})
+    const credential = invite ?
+      await navigator.credentials.create({publicKey:PublicKeyCredential.parseCreationOptionsFromJSON(publicKey)}) :
+      await navigator.credentials.get({publicKey:PublicKeyCredential.parseRequestOptionsFromJSON(publicKey)})
+    await post('finish',{id,credential:credential.toJSON()})
+    if (entry) location.replace('POST_LOGIN_PATH')
+    else location.reload()
+  } catch (error) {
+    statusText.textContent = error instanceof DOMException ? '操作が完了しませんでした。もう一度お試しください。' : error.message
+    button.disabled = false
+  }
+}
+</script>
+</html>

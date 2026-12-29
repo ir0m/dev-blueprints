@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+# Run manually from a local shell or SSH, never from the service being stopped.
+set -euo pipefail
+umask 077
+root=$(cd "$(dirname "$0")/.." && pwd)
+app=${1:-}
+case "$app" in
+  omni-llm-workspace) service="$app"; port=8300; endpoint=/api/health ;;
+  self-management) service="$app"; port=8310; endpoint=/api/health ;;
+  YourFeed) service=yourfeed-web; port=8000; endpoint=/health ;;
+  *) echo "使い方: scripts/release-web omni-llm-workspace|self-management|YourFeed [--apply]" >&2; exit 2 ;;
+esac
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+if [[ $(basename "$(dirname "$root")") == core ]]; then
+  dev=$(cd "$root/../.." && pwd -P)
+else
+  dev=$(cd "$root/.." && pwd -P)
+fi
+if [[ -d "$dev/core/$app" ]]; then
+  project=$(cd "$dev/core/$app" && pwd -P)
+else
+  project=$(cd "$dev/$app" && pwd -P)
+fi
+cd "$project"
+if [[ "$(systemctl --user show -p WorkingDirectory --value "$service")" != "$project" ]]; then
+  echo "サービスの作業場所が一致しません。反映を中止します。" >&2
+  exit 1
+fi
+built=$("$root/scripts/prepare-web" "$app")
+echo "ビルド成功 $built"
+if [[ ${2:-} != --apply ]]; then
+  echo "確認のみ。反映するには --apply を付けて実行してください。"
+  exit 0
+fi
+systemctl --user is-active --quiet "$service" || { echo '対象が停止中です。起動は行いません。' >&2; exit 1; }
+[[ -d web/dist && ! -L web/dist && -s "$built/index.html" ]]
+backup="$HOME/.local/state/irom-backups/$app"
+mkdir -p "$backup"
+backup=$(mktemp -d "$backup/$(date +%Y%m%d-%H%M%S).XXXXXX")
+echo "退避先 $backup"
+next=$(mktemp -d web/.release.XXXXXXXX)
+cp -a "$built/." "$next/"
+previous="$backup/dist"
+if [[ $(stat -c %d "$backup") != $(stat -c %d web/dist) ]]; then
+  echo '退避先と配信先が別のファイルシステムです。反映を中止します。' >&2
+  exit 1
+fi
+stopped=0
+recover() {
+  if [[ $stopped == 1 ]]; then
+    if [[ -d $previous ]]; then
+      if [[ -d web/dist ]]; then mv web/dist "$next.failed"; fi
+      mv "$previous" web/dist
+    fi
+    systemctl --user start "$service" || true
+  fi
+}
+trap recover EXIT
+systemctl --user stop "$service"
+stopped=1
+if [[ $app == self-management ]]; then
+  .venv/bin/python - "$backup" <<'PY'
+from pathlib import Path
+import sqlite3, sys
+from journal.config import get_settings
+source = (get_settings().journal_data_dir / "journal.db").resolve(strict=True)
+with sqlite3.connect(source.as_uri() + "?mode=ro", uri=True) as src, sqlite3.connect(Path(sys.argv[1]) / "journal.db") as dst:
+    src.backup(dst)
+    if dst.execute("PRAGMA quick_check").fetchone()[0] != "ok":
+        raise SystemExit("バックアップの整合性を確認できません")
+PY
+fi
+mv web/dist "$previous"
+mv "$next" web/dist
+systemctl --user start "$service"
+stopped=0
+for attempt in {1..30}; do
+  if curl --max-time 2 -fsS "http://127.0.0.1:$port$endpoint" >/dev/null 2>&1; then
+    echo "$service 起動確認済み。前の画面は $previous に残しました。"
+    exit 0
+  fi
+  sleep 1
+done
+echo "応答を確認できません。journalctl --user -u $service -n 50 を確認してください。" >&2
+exit 1

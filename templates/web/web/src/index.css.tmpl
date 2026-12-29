@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "./irom-theme.css";
+@import "./irom-ui.css";
+
+@theme inline {
+  --color-bg: var(--irom-bg);
+  --color-surface: var(--irom-surface);
+  --color-border: var(--irom-border);
+  --color-accent: var(--irom-accent);
+  --color-accent-fg: var(--irom-accent-fg);
+  --color-secondary: var(--irom-secondary);
+}
+body { background: var(--irom-bg); color: var(--irom-fg); font-family: system-ui, sans-serif; }
+:focus-visible { outline: 2px solid var(--irom-secondary); outline-offset: 3px; }
