@@ -14,7 +14,7 @@
 #set par(leading: 0.85em, justify: true)
 #set heading(numbering: "1.1")
 
-#let accent = rgb("#1d3f72")
+#let accent = rgb("#24282f")
 #let surface = rgb("#f6f8fb")
 #let border = rgb("#dbe2ed")
 

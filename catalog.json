@@ -117,25 +117,25 @@
         "id": "web",
         "base": "web",
         "name": "個人用 Web アプリ",
-        "theme": "navy",
+        "theme": "ink",
         "description": "React・TypeScript・Vite・Tailwind と FastAPI・SQLite。メモの保存と API テスト付き。",
-        "rules": "Mac とスマホで使えること。紺を主色にする。手帳で計画し、Omni で実装と承認を行う。日記を開発の指示に含めない。"
+        "rules": "Mac とスマホで使えること。墨を主色にする。手帳で計画し、Omni で実装と承認を行う。日記を開発の指示に含めない。"
       },
       {
         "id": "cli",
         "base": "cli",
         "name": "個人用 Python CLI",
-        "theme": "navy",
+        "theme": "ink",
         "description": "Python 3.12 のコマンドと検証スクリプト。",
-        "rules": "Mac とスマホで使えること。紺を主色にする。手帳で計画し、Omni で実装と承認を行う。日記を開発の指示に含めない。"
+        "rules": "Mac とスマホで使えること。墨を主色にする。手帳で計画し、Omni で実装と承認を行う。日記を開発の指示に含めない。"
       },
       {
         "id": "minimal",
         "base": "minimal",
         "name": "個人用 ドキュメント",
-        "theme": "navy",
+        "theme": "ink",
         "description": "設計・作業依頼・意思決定・レビューの雛形。",
-        "rules": "Mac とスマホで使えること。紺を主色にする。手帳で計画し、Omni で実装と承認を行う。日記を開発の指示に含めない。"
+        "rules": "Mac とスマホで使えること。墨を主色にする。手帳で計画し、Omni で実装と承認を行う。日記を開発の指示に含めない。"
       }
     ]
   },

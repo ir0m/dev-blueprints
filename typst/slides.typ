@@ -13,7 +13,7 @@
 )
 #set par(leading: 0.8em)
 
-#let accent = rgb("#1d3f72")
+#let accent = rgb("#24282f")
 #let muted = rgb("#58677c")
 #let border = rgb("#dbe2ed")
 

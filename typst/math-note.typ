@@ -15,7 +15,7 @@
 #set math.equation(numbering: "(1)")
 #set heading(numbering: "1.1")
 
-#let accent = rgb("#1d3f72")
+#let accent = rgb("#24282f")
 #let surface = rgb("#f6f8fb")
 #let border = rgb("#dbe2ed")
 #let bra(x) = $lr(chevron.l #x |)$

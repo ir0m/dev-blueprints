@@ -5,7 +5,7 @@
 ## 1. 名称とカラー設計
 
 - UI 表示名は **Management / Workspace / Portfolio / Study / Blueprints / YourFeed / KULMS** に統一する。
-- 全アプリで `irom-theme.css`（既定: 紺 Light `#1d3f72` / Dark `#99bff5`）と `irom-ui.css` を読み込む。
+- 全アプリで `irom-theme.css`（既定: 墨 Light `#24282f` / Dark `#dfe4ec`・角丸 `4px`）と `irom-ui.css` を読み込む。
 - 色の意味を固定する：`bg`（基底面）、`surface`（パネル）、`raised`（選択・強調背景）、`border`（1px 境界）、`fg`（本文）、`muted`（補足）、`accent`（主要操作・現在地）、`accent-fg`（主色上の文字）、`secondary`（フォーカス・副強調）。
 - 状態色（成功・警告・危険）は必ず文字・アイコン・形状と併用し、色だけで伝えず、本文コントラスト **4.5:1 以上（WCAG AA）** を保つ。
 - Study の画面 UI は共通テーマ色を適用し、印刷（`@media print`）のみ白黒にする。
