@@ -9,13 +9,13 @@
   font: "Noto Sans CJK JP",
   lang: "ja",
   size: 16pt,
-  fill: rgb("#14243c"),
+  fill: rgb("#111111"),
 )
 #set par(leading: 0.8em)
 
-#let accent = rgb("#24282f")
-#let muted = rgb("#58677c")
-#let border = rgb("#dbe2ed")
+#let accent = rgb("#111111")
+#let muted = rgb("#595959")
+#let border = rgb("#d4d4d4")
 
 #let slide(title, body) = {
   pagebreak(weak: true)

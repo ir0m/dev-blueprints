@@ -18,6 +18,7 @@
 }
 body {
   margin: 0;
+  background: var(--irom-bg);
   display: grid;
   grid-template-columns: var(--ir-rail) minmax(0, 1fr);
   min-height: 100dvh;
@@ -52,7 +53,7 @@ button:disabled {
 button.primary {
   background: var(--navy);
   border-color: var(--navy);
-  color: white;
+  color: var(--irom-accent-fg);
 }
 button.primary:hover {
   background: var(--irom-secondary);
@@ -61,7 +62,7 @@ button:focus-visible,
 select:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #5a91d9;
+  outline: 2px solid var(--irom-secondary);
   outline-offset: 2px;
 }
 aside {
@@ -337,8 +338,8 @@ aside > select {
   font-size: 12px;
 }
 .mode button.active {
-  background: white;
-  box-shadow: 0 1px 3px #11284925;
+  background: var(--irom-bg);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 15%);
 }
 .options,
 .grid {
@@ -420,11 +421,12 @@ dialog {
   padding: 24px;
   width: 580px;
   max-width: 95vw;
+  background: var(--irom-bg);
   color: inherit;
   max-height: 90dvh;
 }
 dialog::backdrop {
-  background: #10244166;
+  background: rgb(0 0 0 / 45%);
 }
 dialog input,
 dialog select,

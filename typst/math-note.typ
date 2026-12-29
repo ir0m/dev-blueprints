@@ -9,15 +9,15 @@
   font: "Noto Serif CJK JP",
   lang: "ja",
   size: 10pt,
-  fill: rgb("#14243c"),
+  fill: rgb("#111111"),
 )
 #set par(leading: 0.8em, justify: true)
 #set math.equation(numbering: "(1)")
 #set heading(numbering: "1.1")
 
-#let accent = rgb("#24282f")
-#let surface = rgb("#f6f8fb")
-#let border = rgb("#dbe2ed")
+#let accent = rgb("#111111")
+#let surface = rgb("#f5f5f5")
+#let border = rgb("#d4d4d4")
 #let bra(x) = $lr(chevron.l #x |)$
 #let ket(x) = $lr(| #x chevron.r)$
 
@@ -37,7 +37,7 @@
 
 #text(size: 18pt, weight: "bold", fill: accent)[数理・物理ノート]
 #v(4pt)
-#text(size: 9.5pt, fill: rgb("#58677c"))[更新日: #datetime.today().display()]
+#text(size: 9.5pt, fill: rgb("#595959"))[更新日: #datetime.today().display()]
 #v(10pt)
 
 = 定義・定理の確認

@@ -9,14 +9,14 @@
   font: "Noto Serif CJK JP",
   lang: "ja",
   size: 10.5pt,
-  fill: rgb("#14243c"),
+  fill: rgb("#111111"),
 )
 #set par(leading: 0.85em, justify: true)
 #set heading(numbering: "1.1")
 
-#let accent = rgb("#24282f")
-#let surface = rgb("#f6f8fb")
-#let border = rgb("#dbe2ed")
+#let accent = rgb("#111111")
+#let surface = rgb("#f5f5f5")
+#let border = rgb("#d4d4d4")
 
 #show heading.where(level: 1): it => {
   v(14pt)
@@ -46,7 +46,7 @@
 #align(left)[
   #text(size: 19pt, weight: "bold", fill: accent)[レポートタイトル]
   #v(6pt)
-  #text(size: 10pt, fill: rgb("#58677c"))[作成日: #datetime.today().display()　／　作成者: irom]
+  #text(size: 10pt, fill: rgb("#595959"))[作成日: #datetime.today().display()　／　作成者: irom]
 ]
 #v(12pt)
 
