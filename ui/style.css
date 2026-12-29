@@ -29,9 +29,9 @@ textarea {
   font: inherit;
   color: inherit;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fff;
-  padding: 9px 12px;
+  border-radius: var(--irom-radius);
+  background: var(--irom-bg);
+  padding: var(--ir-space-2) var(--ir-space-3);
   max-width: 100%;
 }
 button,
@@ -71,7 +71,7 @@ aside {
   top: 0;
   height: 100dvh;
   min-height: 0;
-  background: #f5f7fb;
+  background: var(--irom-surface);
   border-right: 1px solid var(--line);
 }
 header {
@@ -122,6 +122,7 @@ nav button,
   color: var(--muted);
   font-size: var(--ir-control);
 }
+nav button[aria-current='page'],
 nav button[aria-current='true'] {
   background: var(--irom-raised);
   color: var(--navy);
@@ -130,7 +131,7 @@ nav button[aria-current='true'] {
 nav button:hover,
 .bottom button:hover,
 .plain:hover {
-  background: #eaf0f8;
+  background: var(--irom-bg);
 }
 .bottom {
   margin-top: auto;
@@ -464,14 +465,17 @@ pre {
   border-radius: 8px;
   max-height: 45vh;
 }
+.asset-group + .asset-group {
+  margin-top: var(--ir-space-8);
+}
 #notice {
   position: fixed;
-  bottom: 22px;
-  right: 22px;
-  padding: 12px 20px;
-  border-radius: 10px;
-  background: #152c4b;
-  color: white;
+  bottom: var(--ir-space-6);
+  right: var(--ir-space-6);
+  padding: var(--ir-space-3) var(--ir-space-4);
+  border-radius: var(--irom-radius);
+  background: var(--irom-accent);
+  color: var(--irom-accent-fg);
   max-width: 90vw;
   z-index: 3;
 }

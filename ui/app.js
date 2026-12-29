@@ -4,11 +4,12 @@ const esc = (v) =>
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   )
-const pages = { projects: 'プロジェクト', templates: 'テンプレート', themes: 'テーマ', orgs: '組織' }
+const pages = { projects: 'プロジェクト', templates: 'テンプレート', themes: 'テーマ', assets: '資産', orgs: '組織' }
 const icons = [
   'M3 6h7l2 2h9v12H3z',
   'M4 4h16v16H4z M4 10h16 M10 10v10',
   'M12 3a9 9 0 1 0 0 18a3 3 0 0 0 0-6h4a5 5 0 0 0 5-5q0-7-9-7 M8 9h1 M14 8h1 M6 14h1',
+  'M12 2L2 7l10 5 10-5-10-5z M2 17l10 5 10-5 M2 12l10 5 10-5',
   'M4 21V4h11v17M15 10h5v11M8 8h3 M8 13h3 M2 21h20',
 ]
 const colors = {
@@ -73,10 +74,12 @@ function render() {
         `<button class="ir-item" data-page="${key}" ${key === page ? 'aria-current="page"' : ''}><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[i]}"/></svg>${label}</button>`,
     )
     .join('')
-  $('#crumb').textContent = org.name + '　 /　 ' + pages[page]
+  $('#crumb').textContent = org.name + ' / ' + pages[page]
   $('h1').textContent = pages[page]
+  $('#add').hidden = page === 'assets'
   $('#add').textContent = page === 'projects' ? 'テーマを管理' : '＋ ' + pages[page] + 'を追加'
   if (page === 'projects') return projects()
+  if (page === 'assets') return renderAssets()
   const items = page === 'orgs' ? data.orgs : org[page]
   $('#content').innerHTML =
     '<div class="grid">' +
@@ -107,17 +110,41 @@ function preview(theme) {
   <div class="row"><span>✓　仕様の確認</span><span>完了</span></div>
   <div class="row"><span>○　変更をレビュー</span><span>今日</span></div></div></div></div>`
 }
+function renderAssets() {
+  const groups = [
+    ['skills', 'AI Skills（Claude Code / Codex / agy 同期対象）', data.assets?.skills || []],
+    ['prompts', 'プロンプト集（Workspace / Management 連携）', data.assets?.prompts || []],
+    ['typst', 'Typst テンプレート（Workspace Docs 用）', data.assets?.typst || []],
+  ]
+  $('#content').innerHTML = groups
+    .map(
+      ([kind, heading, list]) =>
+        `<section class="asset-group"><div class="bar"><h2>${esc(heading)}</h2><small class="ir-num">${list.length} 件</small></div>` +
+        (list.length
+          ? '<div class="grid">' +
+            list
+              .map(
+                (item) =>
+                  `<section class="item"><h3>${esc(item.name)}</h3><p>${esc(item.description || '')}</p><div class="row"><small>${esc(item.path)}</small><button data-asset-kind="${esc(kind)}" data-asset-id="${esc(item.id)}">内容を見る</button></div></section>`,
+              )
+              .join('') +
+            '</div>'
+          : '<p class="ir-empty">まだ登録されていません。</p>') +
+        '</section>',
+    )
+    .join('')
+}
 function projects() {
   const list = data.projects.filter((x) => x.org === org.id)
   const p = list.find((x) => x.path === selected) || list[0]
   if (!p) {
     $('#content').innerHTML =
-      '<div class="empty"><h2>登録済みプロジェクトはありません</h2><p>Omni の「新しいプロジェクト」で組織とテンプレートを選ぶと、ここに表示されます。</p><button data-page="templates">テンプレートを見る</button></div>'
+      '<div class="empty"><h2>登録済みプロジェクトはありません</h2><p>Workspace の「新しいプロジェクト」で組織とテンプレートを選ぶと、ここに表示されます。</p><button data-page="templates">テンプレートを見る</button></div>'
     return
   }
   selected = p.path
   const theme = byId(org.themes, pick) || byId(org.themes, p.theme)
-  const dual = ['web', 'library'].includes(p.adapter)
+  const dual = ['web', 'library', 'study'].includes(p.adapter)
   if (!dual) mode = 'light'
   const update = p.template && p.version !== data.versions[org.id + '/' + p.template]
   $('#toggle-list').hidden = false
@@ -268,6 +295,15 @@ $('#add').onclick = () => {
 document.addEventListener('click', (e) => {
   const d = e.target.closest('button')?.dataset
   if (!d) return
+  if (d.assetKind && d.assetId) {
+    const item = (data.assets?.[d.assetKind] || []).find((x) => x.id === d.assetId)
+    if (item) {
+      modal(item.name, `<p>${esc(item.path)}</p><pre>${esc(item.content || '')}</pre>`, '内容をコピー', async () => {
+        await navigator.clipboard.writeText(item.content || '')
+      })
+    }
+    return
+  }
   if (d.preview) {
     const theme = byId(org.themes, d.preview)
     const previous = mode

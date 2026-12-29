@@ -14,11 +14,48 @@ def valid_token(value):
             and value.isascii() and value.isprintable() and not any(c.isspace() for c in value))
 
 
+def assets(root=ROOT):
+    skills = []
+    skills_dir = root / "skills"
+    if skills_dir.is_dir():
+        for folder in sorted(skills_dir.iterdir()):
+            skill_md = folder / "SKILL.md"
+            if folder.is_dir() and skill_md.is_file():
+                text = skill_md.read_text(encoding="utf-8")
+                desc = ""
+                for line in text.splitlines():
+                    if line.startswith("description:"):
+                        desc = line.split(":", 1)[1].strip()
+                        break
+                skills.append({
+                    "id": folder.name,
+                    "name": folder.name,
+                    "path": f"skills/{folder.name}/SKILL.md",
+                    "description": desc,
+                    "content": text,
+                })
+    prompts = []
+    prompts_index = root / "prompts" / "index.json"
+    if prompts_index.is_file():
+        for item in json.loads(prompts_index.read_text(encoding="utf-8")).get("prompts", []):
+            file_path = root / "prompts" / item["file"]
+            content = file_path.read_text(encoding="utf-8") if file_path.is_file() else ""
+            prompts.append({**item, "path": f"prompts/{item['file']}", "content": content})
+    typst = []
+    typst_index = root / "typst" / "index.json"
+    if typst_index.is_file():
+        for item in json.loads(typst_index.read_text(encoding="utf-8")).get("templates", []):
+            file_path = root / "typst" / item["file"]
+            content = file_path.read_text(encoding="utf-8") if file_path.is_file() else ""
+            typst.append({**item, "path": f"typst/{item['file']}", "content": content})
+    return {"skills": skills, "prompts": prompts, "typst": typst}
+
+
 def state():
     orgs = current()
     catalog = json.loads((ROOT / "irom-catalog.json").read_text())
     versions = {o["id"] + "/" + t["id"]: t["version"] for o in catalog["organizations"] for t in o["templates"]}
-    return {"orgs": orgs, "revision": digest(dump(orgs)), "projects": listing(), "versions": versions}
+    return {"orgs": orgs, "revision": digest(dump(orgs)), "projects": listing(), "versions": versions, "assets": assets()}
 
 
 class Handler(BaseHTTPRequestHandler):

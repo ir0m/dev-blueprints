@@ -1,0 +1,25 @@
+{
+  "templates": [
+    {
+      "id": "report",
+      "name": "日本語レポート",
+      "file": "report.typ",
+      "defaultFilename": "report.typ",
+      "description": "A4・見出し番号・コールアウト・数式対応の標準レポート"
+    },
+    {
+      "id": "math-note",
+      "name": "数理・物理ノート",
+      "file": "math-note.typ",
+      "defaultFilename": "note.typ",
+      "description": "定理ボックス・数式番号付きの数理/物理まとめ用ノート"
+    },
+    {
+      "id": "slides",
+      "name": "プレゼンスライド (16:9)",
+      "file": "slides.typ",
+      "defaultFilename": "slides.typ",
+      "description": "irom 紺アクセントの 16:9 スライド雛形"
+    }
+  ]
+}

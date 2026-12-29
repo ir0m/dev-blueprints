@@ -1,0 +1,32 @@
+{
+  "prompts": [
+    {
+      "id": "article-draft",
+      "name": "Portfolio 記事ドラフト作成",
+      "category": "publish",
+      "file": "article-draft.md",
+      "description": "ネタ帳・開発ログから Portfolio 向け Markdown + KaTeX 記事を整形"
+    },
+    {
+      "id": "sns-post",
+      "name": "SNS 投稿・アンケート整形",
+      "category": "publish",
+      "file": "sns-post.md",
+      "description": "開発の気づき・アンケート案を 2 パターンの簡潔な投稿文へ整形"
+    },
+    {
+      "id": "design-review",
+      "name": "UI・コード品質レビュー",
+      "category": "dev",
+      "file": "design-review.md",
+      "description": "デザインシステム準拠・AI Slop 排除・セキュリティ・保守性を点検"
+    },
+    {
+      "id": "weekly-kpt",
+      "name": "週次 KPT・開発×院試振り返り",
+      "category": "plan",
+      "file": "weekly-kpt.md",
+      "description": "開発と院試のバランスを振り返り次週の最優先目標を絞る"
+    }
+  ]
+}

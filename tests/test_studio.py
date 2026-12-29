@@ -126,3 +126,34 @@ class StudioTest(unittest.TestCase):
             self.assertIn("products/sample-app/web/src/irom-ui.css", res.stdout)
             self.assertIn("products/sample-app/docs/IROM.md", res.stdout)
             self.assertTrue((app / "docs/IROM.md").is_file())
+
+    def test_sync_assets_and_state_listing(self):
+        from studio.__main__ import assets
+
+        bundle = assets(ROOT)
+        self.assertGreaterEqual(len(bundle["skills"]), 5)
+        self.assertGreaterEqual(len(bundle["prompts"]), 4)
+        self.assertGreaterEqual(len(bundle["typst"]), 3)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            # Pre-existing real directory must never be overwritten
+            existing = home / ".claude/skills/ui-design"
+            existing.mkdir(parents=True)
+            (existing / "custom.txt").write_text("keep")
+
+            dry = subprocess.run([sys.executable, str(ROOT / "scripts/sync-assets"), "--home", str(home)],
+                                 capture_output=True, text=True)
+            self.assertEqual(dry.returncode, 1)
+            self.assertIn("skip (non-symlink exists)", dry.stderr)
+
+            apply = subprocess.run([sys.executable, str(ROOT / "scripts/sync-assets"), "--apply", "--home", str(home)],
+                                   capture_output=True, text=True)
+            self.assertEqual(apply.returncode, 0, apply.stderr)
+            self.assertTrue((home / ".codex/skills/ui-design").is_symlink())
+            self.assertEqual((existing / "custom.txt").read_text(), "keep")
+
+            # Idempotent re-run exits 0 with no pending actions
+            again = subprocess.run([sys.executable, str(ROOT / "scripts/sync-assets"), "--home", str(home)],
+                                   capture_output=True, text=True)
+            self.assertEqual(again.returncode, 0, again.stderr)
