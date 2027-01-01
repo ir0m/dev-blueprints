@@ -8,7 +8,7 @@
 - **自作ツール完結**：Obsidian 等の外部ノートアプリは使用せず、自作の Web アプリ群で完結させる。
 - **ブラウザ中心の UX**：作業は原則 MacBook Air のブラウザ（Tailscale 経由）で行い、スマートフォン（Pixel 7a）は移動中のクイックメモ・確認（PWA）に特化させる。
 - **リポジトリ公開方針**：基盤・プロダクトは原則 GitHub で公開（Public）とし、アプリのソースコードと個人の実データ（`~/data/`）を分離する。`study-hub` は過去履歴に教材を含むため Private 管理とし、現行作業ツリーの教材本体は `~/data/study-hub/教材/` へ分離して運用する。
-- **最優先テーマ**：**「プロダクト開発」と「院試対策」のタスク管理・進捗可視化**を軸にワークフローを最適化する。
+- **最優先テーマ（〜2027年8月・2027-01-02 方針）**：**大学の勉強・院試対策を最優先（リソース8割、7〜8月は院試対策のみに完全集中）**とする。自作ツール群（`dev/core/`）および外部団体案件（PRIZM / KMC）は **最低限の保守のみ（新機能開発停止）**、個人プロダクト（`math-tutor`・`learning-database`・`時間割アプリ` 等）および研究準備・インターン準備は **2027年8月末まで凍結・9月以降へ延期**する。
 - **認証方針（パスキー必須）**：
   - **個人の作業アプリ**（`omni-llm-workspace`、`self-management`、`study-hub`、`dev-blueprints` / `irom Studio`、`YourFeed`、開発プレビュー）は **パスキー必須**（`omni-llm-workspace` は内蔵 WebAuthn、その他は `gateway.py` 経由の WebAuthn + 共有トークン `X-Irom-Token` 検証）。
   - **公開ポートフォリオ**（`irom-portfolio`）は **閲覧は認証不要**、**管理画面・更新操作（`/admin`・`/api/admin/*`・書き込み系 API）はパスキー必須**。
@@ -29,9 +29,9 @@
 | **`YourFeed`** | SearXNG + AI 要約によるジャンル別情報収集タイムライン（任意・余裕時に再稼働） | 現 `YourFeed`（FastAPI / React / PostgreSQL / SearXNG） |
 | **`kulms-document`** | KULMS（京大 Sakai）授業資料のローカル差分同期 CLI ＋ブラウザ拡張 | `~/dev/core/kulms-document`（Python / Playwright） |
 
-### その他リポジトリの棲み分け
-- **個人プロダクト（`dev/products/`）**：`math-tutor`、`learning-database`
-- **外部組織・団体（`dev/orgs/`）**：`prizm`（4大学 LINE Bot 群・監視基盤）、`kmc-knowledge-management`
+### その他リポジトリの棲み分け（〜2027年8月末の稼働区分）
+- **最低限の保守のみ（新機能開発停止）**：`dev/core/` の自作ツール群、`dev/orgs/prizm/`、`dev/orgs/kmc-knowledge-management/`
+- **完全凍結（〜2027年8月末・9月以降に再開）**：`dev/products/math-tutor`（既存家庭教師1名の指導のみ現場検証として継続、7〜8月は休み・回数減を事前合意）、`dev/products/learning-database`、`dev/時間割アプリ`、`YourFeed` 等
 - **アーカイブ・停止**：`irom-bot`（ブラウザ＋PWA で完結するため当面停止）、`obsidian`（廃止・必要データのみ退避）
 
 ---
@@ -80,17 +80,16 @@
 
 1. **Capture（収集・メモ）**
    - 移動中の気づき・プロダクト案・アンケート案 → Pixel 7a から `self-management` へ記録。
-2. **Plan（タスク管理：開発 × 院試）**
-   - 朝または週初めに `self-management` で `[院試]` と `[開発]` のタスクを並べて優先度を設定。
-   - どちらか一方に偏らないよう、週次目標をそれぞれ 1〜2 個に絞って管理する。
-3. **Execute（開発・学習）**
-   - 院試対策・講義復習 → `study-hub` で演習・ノート閲覧。
-   - プロダクト開発・文書作成 → `omni-llm-workspace` で実装（必要に応じて `dev-blueprints` からテンプレ・Skills を参照）。
+2. **Plan（タスク管理：院試最優先 × 最低限の保守）**
+   - 朝または週初めに `self-management` で大学・`[院試]` タスクを最優先（リソース8割、7〜8月は院試のみ完全集中）で配置する。
+   - `[開発]` は PRIZM・KMC・自作ツール群の最低限の保守のみに留め、新機能開発や凍結プロダクトのタスクは入れない。
+3. **Execute（学習中心・保守最小化）**
+   - 大学講義・TOEIC（〜3月）・院試問題集・東大物理過去問（4月〜） → `study-hub` / `kulms-document` で演習・資料閲覧。
+   - 保守・必要最小限の文書作成（春休みの研究室訪問用メモ等） → `omni-llm-workspace` で実施（新機能開発は 9 月以降へ延期）。
 4. **Reflect（振り返り）**
    - 毎日・毎週の終わりに `self-management` でタスク消化状況と KPT 振り返りを記録。
-5. **Publish（SNS 発信・ポートフォリオ公開）**
-   - `self-management` に溜まった「開発プロセス・気づき・アンケート案」や、`study-hub` での学びを `omni-llm-workspace` の AI で整形。
-   - 軽い進捗・気づき・アンケートは SNS へ投稿し、まとまったプロダクト紹介や院試・開発の記事は `irom-portfolio` に Markdown として追加・公開する。
+5. **Publish（SNS 発信・ポートフォリオ公開：2027年9月以降に再開）**
+   - 院試期間中（〜8月末）は新規発信スプリント・ポートフォリオ機能拡張を停止し、メモの蓄積のみに留める。9月以降に `irom-portfolio`・SNS へ展開する。
 
 ---
 
@@ -127,9 +126,15 @@
 - [x] 各リポジトリのリネーム（`study-hub` / `dev-blueprints` / `irom-portfolio`）と環境変数によるデータパス分離（`study-hub` の `教材/` も `~/data/study-hub/教材/` へ分離済み）
 - [x] `systemd --user` ユニットファイルのパス更新と再起動確認、旧 MyFeed ユニット削除
 
-### Phase 3：機能拡張とポートフォリオ立ち上げ（進行中）
+### Phase 3：機能拡張とポートフォリオ立ち上げ（〜2027年8月末まで保守モード・新機能開発停止）
 
 - [x] `self-management` に開発・院試向けのタスクカテゴリと SNS ネタストック（気づき・アンケート案）を実装
 - [x] `irom-portfolio` の最小構成（プロダクト一覧＋Markdown 記事一覧＋パスキー保護付き管理機能）を構築・稼働（Tailnet `:3443`）
-- [ ] `irom-portfolio` の外部公開設定（必要時）と初期コンテンツ投入
-- [ ] `dev-blueprints` に AI Skills・プロンプト・Typst テンプレートを順次集約
+- [ ] （2027年9月以降）`irom-portfolio` の外部公開設定と初期コンテンツ投入
+- [ ] （2027年9月以降）`dev-blueprints` への AI Skills・プロンプト・Typst テンプレートの追加拡張
+
+### 院試期間運用モード（2027-01-02 〜 2027-08-31）
+
+- **最優先（リソース8割）**：大学の勉強・院試対策（3月までに TOEIC 800点後半確定・春募集要項で英語要件確認、春休みに研究室訪問、4月〜東大物理過去問、7月〜院試のみ完全集中）。
+- **最低限の保守のみ**：`dev/core/` 自作ツール群、PRIZM、KMC（不具合修正・セキュリティ対応以外は凍結）。
+- **9月以降へ延期／完全凍結**：研究準備（例外：春休みの研究室訪問・口頭試問用の志望研究室論文2〜3本＋志望動機言語化のみ）、Math Tutor（家庭教師1名の指導のみ継続、7〜8月は休み・回数減を事前合意）、インターン準備（秋・冬／長期インターン照準）、その他個人開発プロダクト。

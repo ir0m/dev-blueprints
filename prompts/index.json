@@ -23,10 +23,24 @@
     },
     {
       "id": "weekly-kpt",
-      "name": "週次 KPT・開発×院試振り返り",
+      "name": "週次 KPT・院試最優先振り返り",
       "category": "plan",
       "file": "weekly-kpt.md",
-      "description": "開発と院試のバランスを振り返り次週の最優先目標を絞る"
+      "description": "院試最優先・保守限定の方針に沿って週次の実績と次週目標を整理する"
+    },
+    {
+      "id": "morning-mit",
+      "name": "朝の書き出し → MIT 3件抽出",
+      "category": "plan",
+      "file": "morning-mit.md",
+      "description": "朝の書き出し・前日T・要復習から今日の最重要タスクを最大3件へ絞る"
+    },
+    {
+      "id": "evening-ywt",
+      "name": "夜の YWT 回収・ネタ帳昇格",
+      "category": "plan",
+      "file": "evening-ywt.md",
+      "description": "1日の実績から Y/W/T を整理し発信候補をネタ帳へ抽出する"
     }
   ]
 }
